@@ -20,5 +20,15 @@ resource "azurerm_arc_kubernetes_provisioned_cluster" "arc_kubernetes_provisione
       tenant_id              = azure_active_directory.value.tenant_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
